@@ -19,3 +19,10 @@
 | P1    | 6 (Lê Việt Long) → 5 (Phạm Tiến Phát)               | 17      | 4 Pedestrian đã ghép cặp                                | Hai cặp gần (49,31; −5,57) và (49,43; −6,49) lệch hướng 179,7°. Hai cặp gần (30,15; −3,94) và (29,81; −3,13) lệch chiều dài khối lần lượt 26,5% và 35,0%. Đối chiếu ảnh camera và LiDAR để chốt hướng và kích thước.                                                                                                                       | Chưa           |
 | P1    | 6 (Lê Việt Long) → 5 (Phạm Tiến Phát)               | 17      | Truck giữa đường                                        | Cặp ghép gần (40,32; +0,65) lệch hướng 4,9° và lệch kích thước tối đa 13,8%, đều trong ngưỡng. STT 6 còn một khối Truck chưa ghép tại (41,52; +0,32), cách tâm khối Truck đã ghép của STT 6 khoảng 0,68 m. Rà lại trên CVAT xem hai khối của STT 6 có cùng bao một vật hay không.                                                          | Chưa           |
 | P1 | 6 (Lê Việt Long) → 1 (Nguyễn Văn Quang) | 0–3 | Xe giữa đường, tâm frame 0 gần (25,56; +0,37) | Khi đối chiếu bản nộp ban đầu `ca03a88` với bản tự kiểm `4a535e4`, nhãn của cùng khối đã đổi từ `Car` sang `Van` ở cả bốn frame. | Đã sửa trong `4a535e4`. Tệp hiện tại còn dấu xung đột Git. |
+
+## Kết quả ghép thử Phase 1
+
+- Khôi phục `nop_bai/p1/1.json` và `nop_bai/p1/goc/1.json` từ bản Shape do Nguyễn Văn Quang đưa lên ở commit `ce25903`. Hai tệp hiện đọc được và bản gốc giữ đúng nội dung của commit khôi phục.
+- Frame 9 ghép 16/16 cặp giữa STT 3 và STT 4. Frame 12 ghép 13/13 cặp giữa STT 4 và STT 5 sau khi chỉnh yaw chiếc Car tại tâm khoảng (15,9; 6,1) về −179,67°. Bản gốc STT 5 giữ nguyên.
+- Bản ghép thử `nop_bai/p1/nhom.json` có 302 cuboid trên 25 frame. `tools/kiem_tra.py --phase 1 --so-nguoi 6` báo 0 lỗi, 0 cảnh báo về tệp bài nộp.
+- `tools/ghep.py` vẫn ghi 46 dòng cần xem. STT 1–2 có 13 dòng ở frame 3, STT 2–3 có 18 dòng ở frame 6, STT 5–6 có 15 dòng ở frame 17. Các số này là số dòng báo cáo, có thể có nhiều dòng cho cùng một vật. Nhóm cần đối chiếu lại và chốt lớp, kích thước xe buýt cùng các trường hợp còn tranh luận trước mốc nộp.
