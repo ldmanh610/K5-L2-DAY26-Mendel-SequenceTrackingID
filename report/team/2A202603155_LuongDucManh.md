@@ -4,7 +4,7 @@
 
 - Họ tên: Lương Đức Mạnh
 - MSSV: `2A202603155`
-- Email: …
+- Email: 369ldmanh@gmail.com
 - STT trong nhóm: 4
 - Khúc phụ trách: frame 9–12 (gồm cả hai đầu)
 - Vai trò: Trưởng nhóm
@@ -28,7 +28,10 @@
 
 ## 5. Kết quả thực tế và tự đánh giá
 
-- Công việc đã hoàn thành: …
-- Bài học rút ra: …
+- **Chuẩn bị nhóm:** Cập nhật `TEAM.md` theo phân công 6 thành viên và đưa ba sổ nhóm ra thư mục gốc.
+- **Phase 1:** Bản trước kiểm chéo tại `nop_bai/p1/goc/4.json` có 55 cuboid. Bản đã cập nhật tại `nop_bai/p1/4.json` có 57 cuboid, lần lượt 16, 14, 14 và 13 ở frame 9–12 (commit `b25255a`). Các khối giữ thông tin nguồn `auto`.
+- **Kiểm chéo:** Frame 9 ghép được 16/16 khối với STT 3. Ở frame 12, cả 13 khối ghép được với STT 5, còn một chênh lệch yaw của Car tại tâm khoảng `(15,9; 6,1)` trên các bản hiện có trên GitHub. Ảnh camera cho thấy đèn pha và lưới tản nhiệt của xe hướng về xe ghi hình. Kích thước xe buýt ở frame 9 đang dùng phương án tạm theo STT 3, chờ nhóm chốt cho cả chuỗi.
+- **Phase 2:** Chưa nộp `nop_bai/p2/4.json`. Còn chờ `gid` chung từ STT 3 tại frame 9 để nối đoạn 9–12 và bàn giao cho STT 5.
+- **Ghi chú kỹ thuật:** Có thể đảo yaw 180° để sửa hướng mà giữ nguyên tâm và kích thước. Sau khi chỉnh, cần kiểm tra các frame liền kề và đối chiếu lại ở frame gối.
 
 [Xem quy trình phân công nhóm 6 người](../../PHOI_HOP.md).
