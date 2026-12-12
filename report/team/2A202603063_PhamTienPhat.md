@@ -30,7 +30,7 @@ Rà hướng và kích thước cuboid tại các frame gối 3, 6, 9, 12 và 17
 
 - Công việc đã hoàn thành:
   - Hoàn thành gán cuboid 3D Phase 1 cho khúc được giao (frame `12–17`, gồm cả hai frame gối `12` và `17`) và xuất đủ `nop_bai/p1/5.json` cùng bản gốc `nop_bai/p1/goc/5.json` (70 cuboid trên 15 đối tượng: 3 `Car`, 1 `Van`, 1 `Truck`, 1 `Cyclist`, 9 `Pedestrian`; 0 vi phạm điều kiện `≤ 40 m` và `≥ 10` điểm LiDAR; kích thước nhất quán theo từng vật và đáy bám mặt đường).
-  - Đã hoàn thành rà soát hướng (`> 15°`) và kích thước (`> 15%`) Phase 1 tại các frame gối đã có dữ liệu (`3, 6, 9, 12`) trên `1.json..5.json` và ghi 5 mục nhận xét chi tiết vào `KIEM_CHEO.md` (ghi nhận thêm xe Car `(7,2; +6,0)` ở frame `12` trong `4.json` nằm sau xe ghi hình; frame `17` và khúc `17–24` đang chờ STT 6 đẩy `6.json`).
+  - Đã hoàn thành rà soát hướng (`> 15°`) và kích thước (`> 15%`) Phase 1 tại tất cả các frame gối (`3, 6, 9, 12, 17`) trên `1.json..6.json`, kiểm chứng hướng `Car (15,9; +6,1)` qua ảnh camera frame `0, 6, 9`, khôi phục `nop_bai/p1/5.json` frame `12` về `+0,35°` khớp frame `13`, và hoàn tất kiểm chéo khúc `17–24` của Lê Việt Long (STT 6) trong `KIEM_CHEO.md`.
   - Đã chuẩn bị sẵn bộ Track Phase 2 cho khúc `12–17` (chỉ cần nhận `gid` bàn giao từ Lương Đức Mạnh tại frame `12`, cấp tiếp `gid` mới vào `SO_ID.csv` và bàn giao lại cho Lê Việt Long tại frame `17` là xuất được `nop_bai/p2/5.json` và `nop_bai/p2/goc/5.json`).
 - Bài học rút ra: Chuỗi dữ liệu dùng tọa độ world nên khoảng cách `≤ 40 m` phải tính theo vị trí xe ghi hình ở từng frame; đồng thời mặt đất thay đổi cao độ rõ ở các frame `15–17` nên cần bám theo mặt phẳng đất cục bộ và khóa kích thước cố định cho từng vật để không bị lệch khi nối Track qua frame gối.
 
