@@ -28,7 +28,7 @@ Tổng hợp bất đồng khi hiệu chỉnh frame 0 và 12. Đối chiếu `GU
 
 ## 5. Kết quả thực tế và tự đánh giá
 
-- Công việc đã hoàn thành: …
-- Bài học rút ra: …
+- Công việc đã hoàn thành: hiệu chỉnh frame 0/12; Phase 1 gán khúc 3–6 và xuất `nop_bai/p1/2.json` + `goc/2.json` (commit `6e254d5`, sửa nhãn xe `e556745`); đối chiếu frame gối 6 với STT3 và ghi `KIEM_CHEO.md`. Còn chờ nhóm chốt `QUYET_DINH.md`, Phase 1 merge (thiếu `p1/6`) và Phase 2.
+- Bài học rút ra: phải đối chiếu frame gối ngay sau khi gán; kích thước Pedestrian chuẩn ~0,6×0,6×1,75, không để khối mặc định 1×1×1; xe lớn phải phân Van/Truck/Car theo ảnh trước khi chốt.
 
 [Xem quy trình phân công nhóm 6 người](../../PHOI_HOP.md).
