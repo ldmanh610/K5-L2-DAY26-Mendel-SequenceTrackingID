@@ -52,7 +52,35 @@ Kích thước ghi theo thứ tự dài × rộng × cao và lấy từ hai bả
 
 ## Phase 2
 
-Chưa có kết quả ghép Phase 2. STT 1 đã cấp 17 `gid` cho khúc 0–3 và ghi vào [sổ ID](SO_ID.csv) ở commit `cea7641`. STT 4 đang chờ ZIP CVAT có Track và bảng `gid` frame 9 từ STT 3 để đối chiếu trước khi xuất hai tệp nộp và bàn giao frame 12.
+- **STT 1 (`cea7641`):** Đã nộp `nop_bai/p2/1.json`, `goc/1.json` (17 Track, frame 0–3) và cấp `gid` 1–17 trong [sổ ID](SO_ID.csv).
+- **STT 2 (`26c974f`):** Đã nộp `nop_bai/p2/2.json`, `goc/2.json` (17 Track, frame 3–6, `gid` 1–17), khớp 17/17 với STT 1 tại frame gối 3 (0 lỗi `gid`).
+- **STT 3 (Đỗ Phương Mạnh):** Đã nộp `nop_bai/p2/3.json` và `goc/3.json` (16 Track `gid` 1–10, 12–17 + 1 Shape 1-frame `gid` 11 tại frame 6; đã sửa yaw `Car gid=1` về 0° và bỏ `Car (9,0; +6,2)` theo đối chiếu ảnh camera frame 0 trong [QUYET_DINH.md](QUYET_DINH.md)); cập nhật `frame_cuoi` đến frame 9 (riêng `gid=11` đến frame 6) trong [SO_ID.csv](SO_ID.csv). Ghép thử `tools/ghep.py --track` trên `p2/1.json + 2.json + 3.json` thu được **17 Track liên tục**, **0 lỗi `gid` / lớp / hướng / thừa thiếu khối** tại cả frame gối 3 và frame gối 6 (chỉ còn 3 cảnh báo kích thước > 15% ở `gid` 9, 10, 12 do bản STT 2 còn giữ một cạnh ~1,0 m).
+
+### Bảng bàn giao `gid` frame 9 từ STT 3 sang STT 4
+
+Tọa độ tâm lấy từ `nop_bai/p2/3.json` tại frame 9. Tổng cộng **16 Track** (`15` đang hiện + `1` `Occluded`), khớp toàn bộ vật thật của STT 4 tại frame 9 (không phát sinh `gid` mới).
+
+| `gid` | Lớp | X (m) | Y (m) | Mô tả / Lưu ý cho STT 4 |
+|---:|---|---:|---:|---|
+| 1 | `Car` | 15,90 | +6,25 | Hatchback xanh đậm (biển KA-CS 859, yaw 0°) |
+| 2 | `Pedestrian` | 23,28 | +8,55 | Vỉa hè trái (ngoài) |
+| 3 | `Pedestrian` | 23,27 | +7,97 | Vỉa hè trái (trong) |
+| 4 | `Car` | 24,10 | +6,20 | Mercedes đen (yaw 180°) |
+| 5 | `Cyclist` | 20,10 | +4,19 | Xe đạp bên trái (yaw 180°) |
+| 6 | `Car` | 29,30 | +6,30 | Xe đỗ sau Mercedes (yaw 180°) |
+| 7 | `Truck` | 35,48 | +0,44 | Xe buýt đỏ trắng giữa đường (dài 11,0 m, yaw 0°) |
+| 8 | `Van` | 33,60 | +3,69 | Van xa nhất bên trái (yaw 180°) |
+| 9 | `Pedestrian` | 15,06 | −5,25 | Vỉa hè phải (áo trắng) |
+| 10 | `Pedestrian` | 14,89 | −6,55 | Vỉa hè phải (áo khoác nâu) |
+| 12 | `Pedestrian` | 14,73 | −7,49 | Vỉa hè phải (người thứ 3 còn ở f9) |
+| 13 | `Pedestrian` | 14,30 | −8,29 | Vỉa hè phải (ngoài cùng) |
+| 14 | `Pedestrian` | 22,14 | −9,05 | **`Occluded` ở f9** (chỉ còn 2–3 điểm), hiện lại ở f10 tại (22,32; −9,10) → nối tiếp `gid=14` |
+| 15 | `Pedestrian` | 33,10 | −5,30 | Cụm xa bên phải (ngoài) |
+| 16 | `Pedestrian` | 33,10 | −4,70 | Cụm xa bên phải (giữa) |
+| 17 | `Pedestrian` | 33,10 | −3,80 | Cụm xa bên phải (trong) |
+
+- **Lưu ý 1 (`gid=11`):** `Pedestrian (13,63; −6,72)` dừng tại frame 6 (Shape 1-frame để nối khớp với STT 2), không còn ở frame 9.
+- **Lưu ý 2 (`Car 7,2; +6,0` ở STT 4 frame 9–11):** STT 3 đã bỏ khối `(9,0; +6,2)` ở Phase 2 vì ảnh camera frame 0 xác nhận đó là bụi cây + biển báo xanh, không có xe. Đề nghị STT 4 bỏ khối này khi xuất `p2/4.json` (khớp luôn bảng frame 12 bên dưới).
 
 ### Bảng nháp bàn giao frame 12 từ STT 4 sang STT 5
 
