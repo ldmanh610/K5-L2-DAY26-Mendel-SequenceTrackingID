@@ -1,1 +1,18 @@
 gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap
+1,Car,hatchback xanh dam (frame 3: x=15.6 y=6.1),0,3,1
+2,Pedestrian,pedestrian ben trai (frame 3: x=21.7 y=8.6),0,3,1
+3,Pedestrian,pedestrian ben trai (frame 3: x=21.6 y=8.1),0,3,1
+4,Car,Mercedes den (frame 3: x=23.6 y=6.1),0,3,1
+5,Cyclist,cyclist ben trai (frame 3: x=27.0 y=4.2),0,3,1
+6,Car,car ben trai (frame 3: x=31.5 y=6.2),0,3,1
+7,Truck,xe buyt do trang giua duong (frame 3: x=30.5 y=0.3),0,3,1
+8,Van,van xa nhat ben trai (frame 3: x=38.1 y=3.4),0,3,1
+9,Pedestrian,pedestrian ben phai (frame 3: x=12.9 y=-5.1),0,3,1
+10,Pedestrian,pedestrian ben phai (frame 3: x=12.7 y=-6.0),0,3,1
+11,Pedestrian,pedestrian ben phai (frame 3: x=12.8 y=-6.8),0,3,1
+12,Pedestrian,pedestrian ben phai (frame 3: x=12.8 y=-7.5),0,3,1
+13,Pedestrian,pedestrian ben phai (frame 3: x=12.3 y=-8.2),0,3,1
+14,Pedestrian,pedestrian ben phai (frame 3: x=20.3 y=-9.2),0,3,1
+15,Pedestrian,pedestrian ben phai (frame 3: x=35.1 y=-5.2),0,3,1
+16,Pedestrian,pedestrian ben phai (frame 3: x=35.1 y=-4.7),0,3,1
+17,Pedestrian,pedestrian ben phai (frame 3: x=35.0 y=-3.8),0,3,1

@@ -46,6 +46,7 @@ Cột **Vấn đề** lưu ghi nhận lúc kiểm chéo. Cột **Trạng thái**
 | `Pedestrian` | (13,8 m, −7,4 m) | Lệch kích thước trên 15%. |
 | `Pedestrian` | (13,7 m, −6,1 m) | Lệch kích thước trên 15%. |
 | `Pedestrian` | (13,8 m, −5,1 m) | Lệch kích thước trên 15%. |
+| P1 | 1 (Nguyễn Văn Quang, QC) → 2 (Nguyễn Thị Minh Trang) | 3 | Frame gối 3 | So bản gốc `goc/2.json` với `1.json` theo tiêu chí của `ghep.py`: STT 2 có 9 vật, STT 1 có 17 (thiếu 5 Pedestrian, 1 Car, 1 Cyclist, 1 Truck); trong 9 cặp ghép được có 1 cặp khác lớp và 4 cặp lệch kích thước quá 15%. | Đã sửa: `2.json` khớp 17/17 |
 
 ## Phase 2
 
