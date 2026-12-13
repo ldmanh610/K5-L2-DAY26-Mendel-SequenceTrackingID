@@ -24,6 +24,7 @@ Cột **Vấn đề** lưu ghi nhận lúc kiểm chéo. Cột **Trạng thái**
 | P1 | 5 (Phạm Tiến Phát) → 3, 4 | 6–13 | Car (15,9; +6,1) — xe hatchback xanh đậm | Đã phóng to ảnh camera frame 0, 6, 9 kiểm chứng: xe ở (15,9; +6,1) (biển KA-CS 859) quay **cốp sau, gạt mưa sau, đèn hậu đỏ** về xe ghi hình → **hướng đúng là 0° (+X)**, khớp STT 1, 2, 6. Chiếc có đèn pha và lưới tản nhiệt quay về xe ghi hình là Mercedes A-Class đen phía sau tại (23,9; +6,1) (−180°). Đã khôi phục `5.json` frame 12 về +0,35° (khớp frame 13); đề nghị STT 3 và STT 4 chỉnh lại về 0°. | Đã xác minh & thống nhất 0° (42abc1e) |
 | P1 | 5 (Phạm Tiến Phát) → 6 (Lê Việt Long) | 17 | Frame gối 17 (9 khối dư ở STT 6, 2 khối thiếu, 4 Pedestrian lệch) | Đối chiếu ảnh camera và LiDAR frame 17 (`x_ego ≈ 13,9 m`): (1) 2 Pedestrian chỉ STT 5 có tại (24,63; +8,64) và (24,69; +9,09) nhìn rõ sau mũi Mercedes trên vỉa hè trái (80–106 điểm) → STT 6 bổ sung; (2) 9 khối chỉ STT 6 có gồm 1 Truck trùng tại (41,52; +0,32) đè lên Truck (40,85; +0,38) và 8 khối nằm ngoài góc nhìn camera frame 17 (`Cyclist (11,7; +4,2)` sau xe ghi hình, `Car (15,3; +6,5)` góc +76°, 5 Pedestrian tại `16,5–17,2; -4,7..-7,8` và `Pedestrian (23,67; -8,42)` đã ra khỏi mép phải) → STT 6 xóa; (3) 2 Pedestrian xa `(49,3; -5,6)` và `(49,4; -6,5)` đi từ x=49,5 (f17) xuống 47,5 (f24) theo chiều −X → hướng đúng −180° (STT 6 đang ngược 0°); (4) 2 Pedestrian `(30,15; -3,94)` và `(29,81; -3,13)` của STT 6 dài 0,78–0,84 m (lệch 26,5–35% so với 0,62 m của STT 5 và 0,63 m của người thứ 3) → đề nghị thu về ~0,62–0,68 m. | Đã sửa (42abc1e): frame gối 17 đạt 0 lỗi (10/10 cặp khớp) |
 | P1 | 5 (Phạm Tiến Phát) → 6 (Lê Việt Long) | 17–24 | Khúc 17–24 trong `6.json` | (1) `6.json` còn 4 `CUBOID TRACK` trong Phase 1 (yêu cầu Phase 1 dùng Shape); (2) 2 Pedestrian xa `(49,5 → 47,5; -5..-6,5)` ngược hướng 0° suốt khúc (đúng −180°) và bị thiếu ngắt quãng ở frame 19, 21, 22; (3) Frame 22 có 1 Van `(20,2; +4,0)` ở góc ~50°, cần đối chiếu camera xem còn trong khung hình không. | Một phần (`6.json` vẫn còn 4 `CUBOID TRACK`) |
+| P1 | 1 (Nguyễn Văn Quang, QC) → 2 (Nguyễn Thị Minh Trang) | 3 | Frame gối 3 | So bản gốc `goc/2.json` với `1.json` theo tiêu chí của `ghep.py`: STT 2 có 9 vật, STT 1 có 17 (thiếu 5 Pedestrian, 1 Car, 1 Cyclist, 1 Truck); trong 9 cặp ghép được có 1 cặp khác lớp và 4 cặp lệch kích thước quá 15%. | Đã sửa: `2.json` khớp 17/17 |
 
 ## Kết quả ghép thử Phase 1 trước khi chuẩn hóa
 
@@ -40,14 +41,35 @@ Cột **Vấn đề** lưu ghi nhận lúc kiểm chéo. Cột **Trạng thái**
 
 ### Các mục còn lại ở frame gối 6
 
-| Vật | Tâm (x, y) | Kết quả đối chiếu |
-|---|---|---|
-| `Car` | (9,0 m, +6,2 m) | Chỉ có trong bản STT 3. |
-| `Pedestrian` | (13,8 m, −7,4 m) | Lệch kích thước trên 15%. |
-| `Pedestrian` | (13,7 m, −6,1 m) | Lệch kích thước trên 15%. |
-| `Pedestrian` | (13,8 m, −5,1 m) | Lệch kích thước trên 15%. |
-| P1 | 1 (Nguyễn Văn Quang, QC) → 2 (Nguyễn Thị Minh Trang) | 3 | Frame gối 3 | So bản gốc `goc/2.json` với `1.json` theo tiêu chí của `ghep.py`: STT 2 có 9 vật, STT 1 có 17 (thiếu 5 Pedestrian, 1 Car, 1 Cyclist, 1 Truck); trong 9 cặp ghép được có 1 cặp khác lớp và 4 cặp lệch kích thước quá 15%. | Đã sửa: `2.json` khớp 17/17 |
+Kích thước ghi theo thứ tự dài × rộng × cao và lấy từ hai bản Phase 1 sau kiểm chéo.
+
+| Vật | Tâm gần đúng (x, y) | Kích thước STT 2 (m) | Kích thước STT 3 (m) | Kết quả đối chiếu |
+|---|---|---|---|---|
+| `Car` | (9,0 m, +6,2 m) | — | 4,00 × 1,80 × 1,50 | Chỉ có trong bản STT 3. |
+| `Pedestrian` | (13,8 m, −7,4 m) | 0,85 × 1,00 × 1,92 | 0,60 × 0,60 × 1,75 | Lệch kích thước trên 15%. |
+| `Pedestrian` | (13,7 m, −6,1 m) | 1,00 × 0,57 × 1,79 | 0,60 × 0,60 × 1,75 | Lệch kích thước trên 15%. |
+| `Pedestrian` | (13,8 m, −5,1 m) | 1,00 × 0,82 × 1,97 | 0,60 × 0,60 × 1,75 | Lệch kích thước trên 15%. |
 
 ## Phase 2
 
-Chưa có kết quả ghép Phase 2. STT 4 đang chờ ZIP CVAT có Track và bảng `gid` frame 9 từ STT 3 để đối chiếu trước khi xuất hai tệp nộp và bàn giao frame 12.
+Chưa có kết quả ghép Phase 2. STT 1 đã cấp 17 `gid` cho khúc 0–3 và ghi vào [sổ ID](SO_ID.csv) ở commit `cea7641`. STT 4 đang chờ ZIP CVAT có Track và bảng `gid` frame 9 từ STT 3 để đối chiếu trước khi xuất hai tệp nộp và bàn giao frame 12.
+
+### Bảng nháp bàn giao frame 12 từ STT 4 sang STT 5
+
+Tọa độ tâm lấy từ `nop_bai/p1/4.json`. Đối chiếu với `nop_bai/p1/5.json` ghép được 13/13 cuboid cùng lớp, độ lệch tâm lớn nhất khoảng 7,3 cm. Dấu “—” ở cột `gid` là ô chờ điền sau khi đối chiếu Track với bảng frame 9.
+
+| Lớp | X (m) | Y (m) | `gid` |
+|---|---:|---:|---|
+| `Car` | 15,92 | +6,12 | — |
+| `Car` | 23,93 | +6,05 | — |
+| `Car` | 29,70 | +6,37 | — |
+| `Cyclist` | 17,27 | +3,96 | — |
+| `Pedestrian` | 16,34 | −4,92 | — |
+| `Pedestrian` | 22,81 | −9,05 | — |
+| `Pedestrian` | 23,90 | +8,04 | — |
+| `Pedestrian` | 23,91 | +8,60 | — |
+| `Pedestrian` | 32,04 | −3,71 | — |
+| `Pedestrian` | 32,26 | −5,20 | — |
+| `Pedestrian` | 32,35 | −4,57 | — |
+| `Truck` | 38,29 | +0,34 | — |
+| `Van` | 30,52 | +3,51 | — |
