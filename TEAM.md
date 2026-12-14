@@ -12,11 +12,11 @@ Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nh�
 
 | STT | Họ tên | MSSV | Email | Khúc (frame) | Vai trò |
 | --: | ------ | ---- | ----- | ------------ | ------- |
-| 1 | Nguyễn Văn Quang | 2A202603200 | | 0–3 | Kiểm soát chất lượng (QC) |
+| 1 | Nguyễn Văn Quang | 2A202603200 | nguyenvanquang30112k4@gmail.com | 0–3 | Kiểm soát chất lượng (QC) |
 | 2 | Nguyễn Thị Minh Trang | 2A202603107 | | 3–6 | Giữ guideline |
-| 3 | Đỗ Phương Mạnh | 2A202603148 | | 6–9 | Giữ sổ ID |
-| 4 | Lương Đức Mạnh | 2A202603155 | | 9–12 | Trưởng nhóm |
-| 5 | Phạm Tiến Phát | 2A202603063 | | 12–17 | Kiểm hướng và kích thước |
+| 3 | Đỗ Phương Mạnh | 2A202603148 | dophuongmanh04@gmail.com | 6–9 | Giữ sổ ID |
+| 4 | Lương Đức Mạnh | 2A202603155 | 369ldmanh@gmail.com | 9–12 | Trưởng nhóm |
+| 5 | Phạm Tiến Phát | 2A202603063 | s7phatnm@gmail.com | 12–17 | Kiểm hướng và kích thước |
 | 6 | Lê Việt Long | 2A202603043 | | 17–24 | Tổng hợp báo cáo nhóm |
 
 ## Cá nhân

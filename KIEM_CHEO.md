@@ -25,6 +25,7 @@ Cột **Vấn đề** lưu ghi nhận lúc kiểm chéo. Cột **Trạng thái**
 | P1 | 5 (Phạm Tiến Phát) → 6 (Lê Việt Long) | 17 | Frame gối 17 (9 khối dư ở STT 6, 2 khối thiếu, 4 Pedestrian lệch) | Đối chiếu ảnh camera và LiDAR frame 17 (`x_ego ≈ 13,9 m`): (1) 2 Pedestrian chỉ STT 5 có tại (24,63; +8,64) và (24,69; +9,09) nhìn rõ sau mũi Mercedes trên vỉa hè trái (80–106 điểm) → STT 6 bổ sung; (2) 9 khối chỉ STT 6 có gồm 1 Truck trùng tại (41,52; +0,32) đè lên Truck (40,85; +0,38) và 8 khối nằm ngoài góc nhìn camera frame 17 (`Cyclist (11,7; +4,2)` sau xe ghi hình, `Car (15,3; +6,5)` góc +76°, 5 Pedestrian tại `16,5–17,2; -4,7..-7,8` và `Pedestrian (23,67; -8,42)` đã ra khỏi mép phải) → STT 6 xóa; (3) 2 Pedestrian xa `(49,3; -5,6)` và `(49,4; -6,5)` đi từ x=49,5 (f17) xuống 47,5 (f24) theo chiều −X → hướng đúng −180° (STT 6 đang ngược 0°); (4) 2 Pedestrian `(30,15; -3,94)` và `(29,81; -3,13)` của STT 6 dài 0,78–0,84 m (lệch 26,5–35% so với 0,62 m của STT 5 và 0,63 m của người thứ 3) → đề nghị thu về ~0,62–0,68 m. | Đã sửa (42abc1e): frame gối 17 đạt 0 lỗi (10/10 cặp khớp) |
 | P1 | 5 (Phạm Tiến Phát) → 6 (Lê Việt Long) | 17–24 | Khúc 17–24 trong `6.json` | (1) `6.json` còn 4 `CUBOID TRACK` trong Phase 1 (yêu cầu Phase 1 dùng Shape); (2) 2 Pedestrian xa `(49,5 → 47,5; -5..-6,5)` ngược hướng 0° suốt khúc (đúng −180°) và bị thiếu ngắt quãng ở frame 19, 21, 22; (3) Frame 22 có 1 Van `(20,2; +4,0)` ở góc ~50°, cần đối chiếu camera xem còn trong khung hình không. | Một phần (`6.json` vẫn còn 4 `CUBOID TRACK`) |
 | P1 | 1 (Nguyễn Văn Quang, QC) → 2 (Nguyễn Thị Minh Trang) | 3 | Frame gối 3 | So bản gốc `goc/2.json` với `1.json` theo tiêu chí của `ghep.py`: STT 2 có 9 vật, STT 1 có 17 (thiếu 5 Pedestrian, 1 Car, 1 Cyclist, 1 Truck); trong 9 cặp ghép được có 1 cặp khác lớp và 4 cặp lệch kích thước quá 15%. | Đã sửa: `2.json` khớp 17/17 |
+| P2 | 4 (Lương Đức Mạnh) → 5 (Phạm Tiến Phát) | 12–17 | 14 Track (`gid 1–8, 14–19`) + 1 Shape (`gid=9` f12) | Kiểm chéo khúc 12–17 và frame gối 12 giữa `p2/4.json` và `p2/5.json`: khớp 13/13 `gid` tại frame 12 (0 lỗi `gid`, lớp, hướng, kích thước); kích thước cố định trên từng Track suốt khúc 12–17; cờ `Outside` đặt đúng cho `gid 1, 5` (f14), `gid 14` (f16) và `gid 6` (f17); `gid 18, 19` xuất hiện từ f14 đã ghi vào `SO_ID.csv`. | Đạt (0 lỗi) |
 
 ## Kết quả ghép thử Phase 1 trước khi chuẩn hóa
 
@@ -59,6 +60,12 @@ Kích thước ghi theo thứ tự dài × rộng × cao và lấy từ hai bả
 - **STT 2 tự sửa theo kiểm chéo:** Chuẩn hóa kích thước 29 shape `Pedestrian` trong `p2/2.json` về `0,6 × 0,6 × 1,75` (trước đó có khối lệch tới `1,0 × 1,0 × 1,0` ở `gid=17` và cạnh ~1,0 m ở `gid` 9, 10, 12 như cảnh báo trên). `goc/2.json` giữ nguyên bản trước sửa.
 - **STT 5 (Phạm Tiến Phát):** Đã nộp `nop_bai/p2/5.json` và `goc/5.json` (`14` Track `gid 1–8, 14–19` + `1` Shape 1-frame `gid=9` tại frame 12; tổng `70` cuboid xuyên frame `12–17`), cập nhật `frame_cuoi` và cấp thêm `gid 18–19` (2 `Pedestrian` xa vào tầm `≤ 40 m` từ frame 14) trong [SO_ID.csv](SO_ID.csv).
 - **STT 5 (Kiểm hướng & kích thước) rà Phase 2 `p2/1.json..3.json`:** (1) Frame gối 3 (`1–2`): `17/17` `gid` khớp, `0` lệch hướng/lớp, còn `10` `Pedestrian` (`gid 2, 3, 9–13, 15–17`) lệch kích thước `16,7%–38,3%` do `p2/2.json` đã chuẩn hóa `0,60×0,60×1,75 m` còn `p2/1.json` chưa thu gọn; (2) Frame gối 6 (`2–3`): `16/17` khớp trong ngưỡng, chỉ còn `gid=11` (Shape 1-frame ở `p2/3.json`) dài `1,00 m` lệch `66,7%` so với `0,60 m` của `p2/2.json`.
+- **STT 4 (Lương Đức Mạnh, `f793b83`):** Đã nộp `nop_bai/p2/4.json` và `goc/4.json` (`16` Track mang `gid 1–10, 12–17`, gồm `13` Track xuyên frame `9–12` và `3` Track `gid 10, 12, 13` đặt `Outside` ở frame 12; `gid=14` đặt `Occluded` tại frame 9; đã bỏ `Car (7,2; +6,0)` và sửa các khối lệch ở frame 11), đồng thời cập nhật `frame_cuoi = 11` cho `gid 10, 12, 13` trong [SO_ID.csv](SO_ID.csv).
+- **STT 4 kiểm chéo Phase 2 khúc 12–17 của STT 5 (`36090df`):** Đối chiếu `p2/4.json` và `p2/5.json` tại frame gối 12 khớp **13/13 `gid`** (`0` lỗi ghép cặp, lớp, hướng, kích thước). Toàn bộ `14` Track (`gid 1–8, 14–19`) và `1` Shape 1-frame (`gid=9` ở f12) giữ kích thước ổn định, đặt `Outside` đúng frame rời vùng (`gid 1, 5` f14; `gid 14` f16; `gid 6` f17) và khớp [SO_ID.csv](SO_ID.csv).
+- **Ghép thử toàn nhóm Phase 2 (`f41c378`, `tools/ghep.py --track` trên `1..6.json`):** Bản nháp `nop_bai/p2/nhom.json` có `24` Track trên 25 frame, phát sinh **`19` dòng** cần xử lý trong `khac_biet_p2.csv` (frame gối `9` và `12` đạt `0` lỗi):
+  - Frame gối `3` (`1–2`): `10` `Pedestrian` (`gid 2, 3, 9–13, 15–17`) lệch kích thước `> 15%` (chờ **STT 1** chuẩn hóa `p2/1.json`).
+  - Frame gối `6` (`2–3`): `1` `Pedestrian` (`gid=11`) lệch kích thước `> 15%` (chờ **STT 3** thu gọn `p2/3.json`).
+  - Frame `17–24` (`5–6` và `6`): `8` dòng từ `p2/6.json` gồm thiếu `Pedestrian gid 2, 3` ở frame 17; dư `Car (15,3; +6,5)` f17–23 thiếu `gid`; `Car (39,0; +6,5)` f19–24 thiếu `gid`; 3 Shape `Car (31,0; +7,1)` f22–24 chưa gộp Track và thiếu `gid` (gây `5` Track thiếu `gid` trong `nhom.json`). Ngoài ra `nop_bai/p2/goc/6.json` đang ở định dạng Datumaro nên `tools/kiem_tra.py --phase 2 --so-nguoi 6` báo lỗi rỗng Track/cuboid — chờ **STT 6** xuất lại bản CVAT Backup (`annotations.json`) và hoàn thiện `gid`.
 
 ### Bảng bàn giao `gid` frame 9 từ STT 3 sang STT 4
 
@@ -86,9 +93,9 @@ Tọa độ tâm lấy từ `nop_bai/p2/3.json` tại frame 9. Tổng cộng **1
 - **Lưu ý 1 (`gid=11`):** `Pedestrian (13,63; −6,72)` dừng tại frame 6 (Shape 1-frame để nối khớp với STT 2), không còn ở frame 9.
 - **Lưu ý 2 (`Car 7,2; +6,0` ở STT 4 frame 9–11):** STT 3 đã bỏ khối `(9,0; +6,2)` ở Phase 2 vì ảnh camera frame 0 xác nhận đó là bụi cây + biển báo xanh, không có xe. Đề nghị STT 4 bỏ khối này khi xuất `p2/4.json` (khớp luôn bảng frame 12 bên dưới).
 
-### Bảng nháp bàn giao frame 12 từ STT 4 sang STT 5
+### Bảng bàn giao `gid` frame 12 từ STT 4 sang STT 5
 
-Tọa độ tâm lấy từ `nop_bai/p1/4.json`. Đối chiếu với `nop_bai/p1/5.json` ghép được 13/13 cuboid cùng lớp, độ lệch tâm lớn nhất khoảng 7,3 cm. Dấu “—” ở cột `gid` là ô chờ điền sau khi đối chiếu Track với bảng frame 9.
+Tọa độ tâm lấy từ `nop_bai/p1/4.json`. Sau khi nộp Phase 2 (`f793b83`), đối chiếu `nop_bai/p2/4.json` và `nop_bai/p2/5.json` tại frame 12 khớp đủ **13/13 `gid`** (`0` lỗi).
 
 | Lớp | X (m) | Y (m) | `gid` |
 |---|---:|---:|---|
