@@ -28,7 +28,10 @@ Tổng hợp bất đồng khi hiệu chỉnh frame 0 và 12. Đối chiếu `GU
 
 ## 5. Kết quả thực tế và tự đánh giá
 
-- Công việc đã hoàn thành: hiệu chỉnh frame 0/12; Phase 1 gán khúc 3–6 và xuất `nop_bai/p1/2.json` + `goc/2.json` (commit `6e254d5`, sửa nhãn xe `e556745`); đối chiếu frame gối 6 với STT3 và ghi `KIEM_CHEO.md`. Còn chờ nhóm chốt `QUYET_DINH.md`, Phase 1 merge (thiếu `p1/6`) và Phase 2.
+- Công việc đã hoàn thành: hiệu chỉnh frame 0/12; Phase 1 gán khúc 3–6 và xuất `nop_bai/p1/2.json` + `goc/2.json` (commit `6e254d5`, sửa nhãn xe `e556745`); đối chiếu frame gối 6 với STT3 và ghi `KIEM_CHEO.md`. Phase 2: nhận `gid` 1–17 từ Quang tại frame 3, gộp 58 cuboid frames 3–6 thành 17 Track, không phát sinh `gid` mới, bàn giao `gid` 1–17 tại frame 6 cho STT3; xuất `nop_bai/p2/2.json` + `goc/2.json` (commit `26c974f`). Kiểm tra nội bộ: 17 `gid` duy nhất, mọi track đều có mặt tại frame 6, bước nhảy vị trí ≤1,35 m/frame, không track nào đổi lớp.
+- Kiểm chéo Phase 2 khúc 6–9 của STT3 (`p2/3.json`): 16/17 `gid` khớp tại frame gối 6, `gid=11` vắng là đúng; đã ghi `KIEM_CHEO.md` và cảnh báo `Car gid=1/4/6` đứng yên cần STT3 xác nhận ảnh.
+- Tự sửa theo kiểm chéo: chuẩn hóa 29 shape `Pedestrian` trong `p2/2.json` về `0,6 × 0,6 × 1,75`.
+- Còn lại: tự kiểm trực quan bằng **Color by → Instance** trên task `P2` (id 33); chờ STT4–6 nộp `p2/4..6.json`, nhóm ghép `--track`, chạy `kiem_tra.py --phase 2` và nộp link LMS.
 - Bài học rút ra: phải đối chiếu frame gối ngay sau khi gán; kích thước Pedestrian chuẩn ~0,6×0,6×1,75, không để khối mặc định 1×1×1; xe lớn phải phân Van/Truck/Car theo ảnh trước khi chốt.
 
 [Xem quy trình phân công nhóm 6 người](../../PHOI_HOP.md).

@@ -29,9 +29,9 @@
 ## 5. Kết quả thực tế và tự đánh giá
 
 - **Chuẩn bị nhóm:** Cập nhật `TEAM.md` theo phân công 6 thành viên và đưa ba sổ nhóm ra thư mục gốc.
-- **Phase 1:** Bản trước kiểm chéo tại `nop_bai/p1/goc/4.json` có 55 cuboid. Bản đã cập nhật tại `nop_bai/p1/4.json` có 57 cuboid, lần lượt 16, 14, 14 và 13 ở frame 9–12 (commit `b25255a`). Các khối giữ thông tin nguồn `auto`.
-- **Kiểm chéo:** Frame 9 ghép được 16/16 khối với STT 3. Ở frame 12, cả 13 khối ghép được với STT 5, còn một chênh lệch yaw của Car tại tâm khoảng `(15,9; 6,1)` trên các bản hiện có trên GitHub. Ảnh camera cho thấy đèn pha và lưới tản nhiệt của xe hướng về xe ghi hình. Kích thước xe buýt ở frame 9 đang dùng phương án tạm theo STT 3, chờ nhóm chốt cho cả chuỗi.
-- **Phase 2:** Chưa nộp `nop_bai/p2/4.json`. Còn chờ `gid` chung từ STT 3 tại frame 9 để nối đoạn 9–12 và bàn giao cho STT 5.
+- **Phase 1:** Bản gốc trước kiểm chéo tại `nop_bai/p1/goc/4.json` có 55 cuboid. Bản `nop_bai/p1/4.json` tại commit `74dee56` có 64 cuboid, lần lượt 16, 17, 18 và 13 ở frame 9–12. Trường `source` trong bản này ghi 59 `auto`, 4 `semi-auto` và 1 `manual`.
+- **Kiểm chéo:** Bản ghép tại commit `42abc1e` khớp 16/16 cuboid với STT 3 ở frame 9 và 13/13 với STT 5 ở frame 12. Lần rà soát ghi trong `KIEM_CHEO.md` xác nhận cả hai frame gối không còn chênh lệch phải xử lý về ghép cặp, lớp, hướng hoặc kích thước. Hướng xe `Car` gần tọa độ (15,9, 6,1) đã thống nhất gần 0°. Xe buýt gán lớp `Truck` với chiều dài 11,0 m.
+- **Phase 2:** Đã tạo task P2 trên CVAT (job `#4820847`). Backup đã kiểm tra vẫn có 64 Shape, 0 Track và 0 `gid` trong frame 9–12. Đang chờ ZIP xuất từ CVAT có Track và bảng `gid` frame 9 từ Đỗ Phương Mạnh (STT 3). Sau khi đối chiếu ID, bàn giao bảng `gid` frame 12 cho Phạm Tiến Phát (STT 5). Hai tệp `nop_bai/p2/4.json` và `nop_bai/p2/goc/4.json` chưa nộp.
 - **Ghi chú kỹ thuật:** Có thể đảo yaw 180° để sửa hướng mà giữ nguyên tâm và kích thước. Sau khi chỉnh, cần kiểm tra các frame liền kề và đối chiếu lại ở frame gối.
 
 [Xem quy trình phân công nhóm 6 người](../../PHOI_HOP.md).

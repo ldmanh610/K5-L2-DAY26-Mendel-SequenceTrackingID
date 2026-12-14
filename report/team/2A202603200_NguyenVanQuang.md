@@ -4,7 +4,7 @@
 
 - Họ tên: Nguyễn Văn Quang
 - MSSV: `2A202603200`
-- Email: …
+- Email: nguyenvanquang30112k4@gmail.com
 - STT trong nhóm: 1
 - Khúc phụ trách: frame 0–3 (gồm cả hai đầu)
 - Vai trò: Kiểm soát chất lượng (QC)
@@ -28,7 +28,11 @@
 
 ## 5. Kết quả thực tế và tự đánh giá
 
-- Công việc đã hoàn thành: …
-- Bài học rút ra: …
+- Công việc đã hoàn thành:
+  - Phase 1: gán cuboid frame 0–3, 17 vật mỗi frame (`nop_bai/p1/1.json`, `goc/1.json`).
+  - Phase 2: gộp thành 17 Track, cấp `gid` 1–17, ghi vào `SO_ID.csv` (`nop_bai/p2/1.json`, `goc/1.json`).
+  - Kiểm chéo: đối chiếu bài của Trang (STT 2) tại frame gối 3, ghi vào `KIEM_CHEO.md`; bản sau sửa khớp 17/17 vật.
+  - Lần nộp đầu của Phase 1 tôi vẽ nhầm chế độ Track; đã xóa và nộp lại bằng Shape. Lịch sử git còn dấu bản cũ do thành viên khác merge lại.
+- Bài học rút ra: kiểm tra đang ở chế độ Shape hay Track trước khi vẽ; mỗi vật phải có một `gid` riêng; giữ nguyên kích thước một người qua các frame; không viết lại lịch sử trên repo dùng chung vì người khác có thể merge bản cũ trở lại.
 
 [Xem quy trình phân công nhóm 6 người](../../PHOI_HOP.md).
