@@ -57,6 +57,8 @@ Kích thước ghi theo thứ tự dài × rộng × cao và lấy từ hai bả
 - **STT 3 (Đỗ Phương Mạnh):** Đã nộp `nop_bai/p2/3.json` và `goc/3.json` (16 Track `gid` 1–10, 12–17 + 1 Shape 1-frame `gid` 11 tại frame 6; đã sửa yaw `Car gid=1` về 0° và bỏ `Car (9,0; +6,2)` theo đối chiếu ảnh camera frame 0 trong [QUYET_DINH.md](QUYET_DINH.md)); cập nhật `frame_cuoi` đến frame 9 (riêng `gid=11` đến frame 6) trong [SO_ID.csv](SO_ID.csv). Ghép thử `tools/ghep.py --track` trên `p2/1.json + 2.json + 3.json` thu được **17 Track liên tục**, **0 lỗi `gid` / lớp / hướng / thừa thiếu khối** tại cả frame gối 3 và frame gối 6 (chỉ còn 3 cảnh báo kích thước > 15% ở `gid` 9, 10, 12 do bản STT 2 còn giữ một cạnh ~1,0 m).
 - **STT 2 kiểm chéo Phase 2 khúc 6–9 của STT 3 (`e2bff4d`):** Đối chiếu `gid` tại frame gối 6 giữa `p2/2.json` và `p2/3.json`: **16/17 `gid` khớp** (độ lệch tâm ≤ 0,44 m, cùng lớp); `gid=11` vắng ở STT 3 là đúng vì vật chỉ tới frame 6 và đã được ghi Shape 1-frame mang `gid=11`. Điểm cần STT 3 xác nhận bằng ảnh camera: `Car gid=1, 4, 6` có tọa độ **giống hệt nhau** ở cả frame 6–9 (bước nhảy 0,00 m/frame) — nếu là xe đỗ yên thì đúng, nếu xe đang chạy thì khối chưa được cập nhật theo frame.
 - **STT 2 tự sửa theo kiểm chéo:** Chuẩn hóa kích thước 29 shape `Pedestrian` trong `p2/2.json` về `0,6 × 0,6 × 1,75` (trước đó có khối lệch tới `1,0 × 1,0 × 1,0` ở `gid=17` và cạnh ~1,0 m ở `gid` 9, 10, 12 như cảnh báo trên). `goc/2.json` giữ nguyên bản trước sửa.
+- **STT 5 (Phạm Tiến Phát):** Đã nộp `nop_bai/p2/5.json` và `goc/5.json` (`14` Track `gid 1–8, 14–19` + `1` Shape 1-frame `gid=9` tại frame 12; tổng `70` cuboid xuyên frame `12–17`), cập nhật `frame_cuoi` và cấp thêm `gid 18–19` (2 `Pedestrian` xa vào tầm `≤ 40 m` từ frame 14) trong [SO_ID.csv](SO_ID.csv).
+- **STT 5 (Kiểm hướng & kích thước) rà Phase 2 `p2/1.json..3.json`:** (1) Frame gối 3 (`1–2`): `17/17` `gid` khớp, `0` lệch hướng/lớp, còn `10` `Pedestrian` (`gid 2, 3, 9–13, 15–17`) lệch kích thước `16,7%–38,3%` do `p2/2.json` đã chuẩn hóa `0,60×0,60×1,75 m` còn `p2/1.json` chưa thu gọn; (2) Frame gối 6 (`2–3`): `16/17` khớp trong ngưỡng, chỉ còn `gid=11` (Shape 1-frame ở `p2/3.json`) dài `1,00 m` lệch `66,7%` so với `0,60 m` của `p2/2.json`.
 
 ### Bảng bàn giao `gid` frame 9 từ STT 3 sang STT 4
 
@@ -90,16 +92,33 @@ Tọa độ tâm lấy từ `nop_bai/p1/4.json`. Đối chiếu với `nop_bai/p
 
 | Lớp | X (m) | Y (m) | `gid` |
 |---|---:|---:|---|
-| `Car` | 15,92 | +6,12 | — |
-| `Car` | 23,93 | +6,05 | — |
-| `Car` | 29,70 | +6,37 | — |
-| `Cyclist` | 17,27 | +3,96 | — |
-| `Pedestrian` | 16,34 | −4,92 | — |
-| `Pedestrian` | 22,81 | −9,05 | — |
-| `Pedestrian` | 23,90 | +8,04 | — |
-| `Pedestrian` | 23,91 | +8,60 | — |
-| `Pedestrian` | 32,04 | −3,71 | — |
-| `Pedestrian` | 32,26 | −5,20 | — |
-| `Pedestrian` | 32,35 | −4,57 | — |
-| `Truck` | 38,29 | +0,34 | — |
-| `Van` | 30,52 | +3,51 | — |
+| `Car` | 15,92 | +6,12 | 1 |
+| `Car` | 23,93 | +6,05 | 4 |
+| `Car` | 29,70 | +6,37 | 6 |
+| `Cyclist` | 17,27 | +3,96 | 5 |
+| `Pedestrian` | 16,34 | −4,92 | 9 |
+| `Pedestrian` | 22,81 | −9,05 | 14 |
+| `Pedestrian` | 23,90 | +8,04 | 3 |
+| `Pedestrian` | 23,91 | +8,60 | 2 |
+| `Pedestrian` | 32,04 | −3,71 | 17 |
+| `Pedestrian` | 32,26 | −5,20 | 15 |
+| `Pedestrian` | 32,35 | −4,57 | 16 |
+| `Truck` | 38,29 | +0,34 | 7 |
+| `Van` | 30,52 | +3,51 | 8 |
+
+### Bảng bàn giao `gid` frame 17 từ STT 5 sang STT 6
+
+Tọa độ tâm lấy từ `nop_bai/p2/5.json` tại frame 17. Tổng cộng **10 Track** đang hiện (`8` giữ tiếp từ khúc trước + `2` mới `gid 18, 19`).
+
+| `gid` | Lớp | X (m) | Y (m) | Kích thước `l × w × h` (m) | Hướng (°) | Mô tả / Lưu ý cho STT 6 |
+|---:|---|---:|---:|---|---:|---|
+| 2 | `Pedestrian` | 24,69 | +9,09 | 0,62 × 0,62 × 1,80 | +0,3 | Vỉa hè trái (ngoài, nam áo đen) |
+| 3 | `Pedestrian` | 24,63 | +8,64 | 0,62 × 0,62 × 1,68 | +0,3 | Vỉa hè trái (trong, nữ áo be) |
+| 4 | `Car` | 23,27 | +6,53 | 3,80 × 1,76 × 1,58 | −179,7 | Mercedes A-Class đen đỗ lề trái |
+| 7 | `Truck` | 42,57 | +0,66 | 11,00 × 2,48 × 2,65 | +0,3 | Xe buýt đỏ trắng giữa đường |
+| 8 | `Van` | 25,25 | +4,02 | 4,72 × 1,88 × 1,95 | −179,7 | VW Transporter xanh |
+| 15 | `Pedestrian` | 30,11 | −4,62 | 0,62 × 0,62 × 1,84 | −179,7 | Cụm 3 thanh niên vỉa hè phải (ngoài) |
+| 16 | `Pedestrian` | 30,15 | −3,94 | 0,62 × 0,62 × 1,78 | −179,7 | Cụm 3 thanh niên vỉa hè phải (giữa) |
+| 17 | `Pedestrian` | 29,81 | −3,13 | 0,62 × 0,62 × 1,82 | −179,7 | Cụm 3 thanh niên vỉa hè phải (trong) |
+| 18 | `Pedestrian` | 49,31 | −5,57 | 0,62 × 0,62 × 1,74 | −179,7 | Người đi bộ xa vỉa hè phải (trong, mới từ f14) |
+| 19 | `Pedestrian` | 49,43 | −6,49 | 0,62 × 0,62 × 1,74 | −179,7 | Người đi bộ xa vỉa hè phải (ngoài, mới từ f14) |
