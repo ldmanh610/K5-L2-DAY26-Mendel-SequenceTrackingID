@@ -66,6 +66,7 @@ Kích thước ghi theo thứ tự dài × rộng × cao và lấy từ hai bả
   - Frame gối `3` (`1–2`): `10` `Pedestrian` (`gid 2, 3, 9–13, 15–17`) lệch kích thước `> 15%` (chờ **STT 1** chuẩn hóa `p2/1.json`).
   - Frame gối `6` (`2–3`): `1` `Pedestrian` (`gid=11`) lệch kích thước `> 15%` (chờ **STT 3** thu gọn `p2/3.json`).
   - Frame `17–24` (`5–6` và `6`): `8` dòng từ `p2/6.json` gồm thiếu `Pedestrian gid 2, 3` ở frame 17; dư `Car (15,3; +6,5)` f17–23 thiếu `gid`; `Car (39,0; +6,5)` f19–24 thiếu `gid`; 3 Shape `Car (31,0; +7,1)` f22–24 chưa gộp Track và thiếu `gid` (gây `5` Track thiếu `gid` trong `nhom.json`). Ngoài ra `nop_bai/p2/goc/6.json` đang ở định dạng Datumaro nên `tools/kiem_tra.py --phase 2 --so-nguoi 6` báo lỗi rỗng Track/cuboid — chờ **STT 6** xuất lại bản CVAT Backup (`annotations.json`) và hoàn thiện `gid`.
+- **Ghép chốt Phase 2 (`tools/ghep.py --track` trên đủ `1..6.json` sau sửa):** Đã chuẩn hóa 10 `Pedestrian` ở `p2/1.json`, thu gọn `gid=11` ở `p2/3.json`, chuyển đổi `goc/6.json` sang định dạng CVAT Backup, hoàn thiện `p2/6.json` (bổ sung `gid 2, 3` ở f17, bỏ `Car (15,3; +6,5)` ngoài góc nhìn, gộp và cấp `gid 20, 21`) và cập nhật `SO_ID.csv` (`gid 1–21`). Kết quả: `nop_bai/p2/nhom.json` gồm **21 Track liên tục**, `khac_biet_p2.csv` giảm từ **19 → 0 dòng bất đồng**, `python tools/kiem_tra.py --phase 2 --so-nguoi 6` đạt **0 lỗi, 0 cảnh báo**.
 
 ### Bảng bàn giao `gid` frame 9 từ STT 3 sang STT 4
 

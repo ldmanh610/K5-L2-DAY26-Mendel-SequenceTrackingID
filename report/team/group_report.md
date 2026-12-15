@@ -16,11 +16,9 @@ Hai khúc liền nhau có chung một frame. Các thành viên lưu bản gốc 
 | Phase | Số dòng ở lần ghép thử | Số dòng ở lần rà soát gần nhất | Chi tiết |
 |---|---:|---:|---|
 | Phase 1 (`khac_biet_p1.csv`) | 46 | 4 | Cả 4 dòng ở frame gối 6. Có 1 Car chỉ xuất hiện trong bản STT 3 và 3 Pedestrian lệch kích thước. |
-| Phase 2 (`khac_biet_p2.csv`) | Chưa ghép | Chưa có số liệu | Chờ các bản xuất Phase 2 và bảng `gid` qua các frame gối. |
+| Phase 2 (`khac_biet_p2.csv`) | 19 | 0 | Đã chuẩn hóa kích thước 10 `Pedestrian` ở `p2/1.json`, thu gọn `gid=11` ở `p2/3.json`, bổ sung `gid 2–3` f17, loại `Car (15,3; 6,5)` ngoài góc camera, gộp và cấp `gid 20–21` ở `p2/6.json`. Cả 5 frame gối (3, 6, 9, 12, 17) đạt 0 bất đồng. |
 
-Bản Phase 1 của nhóm có **318 cuboid trên 25 frame**. `tools/kiem_tra.py --phase 1 --so-nguoi 6` báo **0 lỗi, 0 cảnh báo** về tệp nộp. Khi đối chiếu bằng `ghep.py`, các frame gối **3, 9, 12 và 17** có 0 dòng bất đồng. Xem [biên bản kiểm chéo](../../KIEM_CHEO.md) để đối chiếu 4 dòng còn lại ở frame 6.
-
-Phase 2 của STT 4 vẫn chờ ZIP CVAT có Track và bảng `gid` frame 9. [Sổ ID](../../SO_ID.csv) hiện chỉ có dòng tiêu đề.
+Bản Phase 1 của nhóm có **318 cuboid trên 25 frame** (`tools/kiem_tra.py --phase 1 --so-nguoi 6`: **0 lỗi, 0 cảnh báo**). Bản Phase 2 chốt `nop_bai/p2/nhom.json` gồm **21 Track liên tục (`gid 1–21`) trên 25 frame**, khớp **0 dòng bất đồng** trong `khac_biet_p2.csv`, đủ 21 dòng `gid` trong [Sổ ID](../../SO_ID.csv), và `tools/kiem_tra.py --phase 2 --so-nguoi 6` báo **0 lỗi, 0 cảnh báo**.
 
 ## 4. Ba ca khó nhất
 

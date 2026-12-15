@@ -28,7 +28,7 @@ Tổng hợp kết quả hiệu chỉnh, số dòng bất đồng trước và s
 
 ## 5. Kết quả thực tế và tự đánh giá
 
-- Công việc đã hoàn thành: …
-- Bài học rút ra: …
+- **Công việc đã hoàn thành:** Nộp bản Phase 1 (`p1/6.json`, `p1/goc/6.json`) và Phase 2 (`p2/6.json`, `p2/goc/6.json`) cho khúc frame 17–24; kiểm chéo khúc 0–3 của STT 1 và đối chiếu frame gối 17 với STT 5; cấp `gid 20, 21` cho 2 `Car` mới xuất hiện ở frame 19–24 và 22–24; tổng hợp số liệu vào [báo cáo nhóm](group_report.md).
+- **Bài học rút ra:** Luôn xuất tệp bằng **Backup Task** của CVAT (không xuất định dạng Datumaro) để giữ đúng cấu trúc `annotations.json` cho `tools/ghep.py` và `tools/kiem_tra.py`; kiểm tra đủ `gid` và loại các vật ngoài góc camera tại frame gối trước khi ghép toàn chuỗi.
 
 [Xem quy trình phân công nhóm 6 người](../../PHOI_HOP.md).
